@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cours particuliers Maths & Physique — Major CPGE. Méthodes rigoureuses, résultats concrets." />
+  <title>Prénom NOM — Cours Particuliers CPGE</title>
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Space Grotesk — typographie Swiss/mathématique -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Space Grotesk', 'sans-serif'] },
+          colors: {
+            accent: '#C8FF00',
+            base:   '#0D0D0D',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Curseur personnalisé ── */
+    * { cursor: none; }
+    #cur       { width:8px; height:8px; background:#C8FF00; border-radius:50%;
+                 position:fixed; top:0; left:0; pointer-events:none; z-index:9999; }
+    #cur-ring  { width:32px; height:32px; border:1px solid rgba(200,255,0,.35); border-radius:50%;
+                 position:fixed; top:0; left:0; pointer-events:none; z-index:9998;
+                 transition:opacity .3s; }
+
+    /* ── Apparition hero ── */
+    @keyframes fadeUp {
+      from { opacity:0; transform:translateY(22px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .fu  { animation:fadeUp .65s ease both; }
+    .d1  { animation-delay:.05s; }
+    .d2  { animation-delay:.18s; }
+    .d3  { animation-delay:.32s; }
+    .d4  { animation-delay:.46s; }
+
+    /* ── Scroll reveal ── */
+    .reveal { opacity:0; transform:translateY(28px);
+              transition:opacity .65s ease, transform .65s ease; }
+    .reveal.on { opacity:1; transform:translateY(0); }
+
+    /* ── Tags matières ── */
+    .tag { transition:background .2s, color .2s; }
+    .tag:hover { background:#C8FF00; color:#000; cursor:none; }
+
+    /* ── Boutons ── */
+    .btn { transition:transform .25s cubic-bezier(.4,0,.2,1),
+                      box-shadow .25s cubic-bezier(.4,0,.2,1),
+                      background .2s, color .2s; }
+    .btn:hover { transform:translateY(-2px);
+                 box-shadow:0 0 0 2px #C8FF00, 0 10px 28px rgba(200,255,0,.12); }
+
+    /* ── Cartes contact ── */
+    .card { transition:border-color .25s, background .25s; }
+    .card:hover { border-color:rgba(200,255,0,.4); background:#111; }
+    .card:hover .arr { transform:translateX(4px); }
+    .arr { transition:transform .25s; }
+    .card:hover .clabel { color:#C8FF00; }
+    .clabel { transition:color .2s; }
+
+    /* ── Compteur stats ── */
+    .stat-num { font-variant-numeric:tabular-nums; }
+
+    /* ── Calendly thème dark ── */
+    .calendly-inline-widget { min-width:320px; height:700px; }
+
+    /* ── Smooth scroll ── */
+    html { scroll-behavior:smooth; }
+  </style>
+</head>
+
+<body class="bg-base text-white font-sans antialiased overflow-x-hidden">
+
+  <!-- Curseur -->
+  <div id="cur"></div>
+  <div id="cur-ring"></div>
+
+  <!-- ══════════════════════════════════════
+       NAVIGATION
+  ══════════════════════════════════════ -->
+  <header class="fixed top-0 inset-x-0 z-50 border-b border-white/5 bg-base/85 backdrop-blur-md">
+    <div class="max-w-5xl mx-auto px-6 py-4 flex items-center justify-between">
+      <span class="text-[11px] tracking-[.22em] uppercase text-white/25 select-none">PRÉNOM NOM</span>
+      <nav class="flex items-center gap-6">
+        <a href="#parcours" class="text-[11px] text-white/30 hover:text-white/70 tracking-wider uppercase transition-colors hidden sm:block">Parcours</a>
+        <a href="#rdv" class="text-[11px] text-white/30 hover:text-white/70 tracking-wider uppercase transition-colors hidden sm:block">Réserver</a>
+        <a href="#contact"
+           class="btn text-[11px] tracking-[.15em] uppercase font-semibold text-black bg-accent px-5 py-2.5 hover:bg-white">
+          Prendre RDV →
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-6">
+
+    <!-- ══════════════════════════════════════
+         HERO
+    ══════════════════════════════════════ -->
+    <section class="min-h-screen flex flex-col justify-center pt-28 pb-20 relative">
+
+      <!-- Label section -->
+      <p class="mb-10 text-[11px] tracking-[.28em] uppercase text-white/25 fu d1">
+        01 — Présentation
+      </p>
+
+      <!-- Titre principal -->
+      <h1 class="mb-10 font-bold leading-[.92] tracking-tight fu d2"
+          style="font-size:clamp(3.2rem,9.5vw,7.5rem)">
+        Major<br>
+        <span class="text-accent">CPGE</span><br>
+        <span class="text-white/20">Maths &</span><br>
+        <span class="text-white/20">Physique.</span>
+      </h1>
+
+      <!-- Accroche -->
+      <p class="text-base md:text-lg text-white/45 leading-relaxed max-w-md mb-14 fu d3">
+        Je t'aide à <em class="not-italic text-white/70">comprendre</em>, pas à mémoriser.
+        Des méthodes rigoureuses pour des résultats qui durent.
+      </p>
+
+      <!-- CTA -->
+      <div class="flex flex-wrap gap-4 fu d4">
+        <a href="#rdv"
+           class="btn inline-flex items-center gap-3 bg-accent text-black text-[13px] font-semibold tracking-wide px-8 py-4 hover:bg-white">
+          <!-- Icône calendrier SVG inline -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>
+          </svg>
+          Réserver un cours
+        </a>
+        <a href="#contact"
+           class="btn inline-flex items-center gap-3 border border-white/10 text-white/40 text-[13px] font-semibold tracking-wide px-8 py-4 hover:border-accent/50 hover:text-white/80">
+          <!-- Icône message SVG inline -->
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Me contacter
+        </a>
+      </div>
+
+      <!-- Indicateur scroll -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 hidden md:flex flex-col items-center gap-2 text-white/15 fu d4">
+        <span class="text-[10px] tracking-[.3em] uppercase">Scroll</span>
+        <svg width="12" height="20" viewBox="0 0 12 20" fill="none" aria-hidden="true">
+          <rect x="1" y="1" width="10" height="18" rx="5" stroke="currentColor" stroke-width="1"/>
+          <circle cx="6" cy="5" r="2" fill="currentColor">
+            <animateTransform attributeName="transform" type="translate" values="0,0;0,8;0,0" dur="2.2s" repeatCount="indefinite"/>
+          </circle>
+        </svg>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         PARCOURS / PREUVE
+    ══════════════════════════════════════ -->
+    <section class="py-24 border-t border-white/5 reveal" id="parcours">
+
+      <p class="mb-14 text-[11px] tracking-[.28em] uppercase text-white/25">02 — Parcours</p>
+
+      <!-- Grille stats -->
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-px bg-white/5 mb-20">
+        <div class="bg-base p-8 hover:bg-[#111] transition-colors">
+          <div class="text-5xl font-bold text-accent stat-num mb-1 counter" data-target="1">0</div>
+          <div class="text-[10px] text-white/25 uppercase tracking-widest mt-1">er — Major de promo</div>
+        </div>
+        <div class="bg-base p-8 hover:bg-[#111] transition-colors">
+          <!-- Affiché en dur : pas de compteur décimal -->
+          <div class="text-5xl font-bold text-white stat-num mb-1">18<span class="text-2xl text-white/30">/20</span></div>
+          <div class="text-[10px] text-white/25 uppercase tracking-widest mt-1">Moyenne Maths</div>
+        </div>
+        <div class="bg-base p-8 hover:bg-[#111] transition-colors">
+          <div class="text-5xl font-bold text-white stat-num mb-1">17<span class="text-2xl text-white/30">/20</span></div>
+          <div class="text-[10px] text-white/25 uppercase tracking-widest mt-1">Moyenne Physique</div>
+        </div>
+        <div class="bg-base p-8 hover:bg-[#111] transition-colors">
+          <div class="text-5xl font-bold text-white stat-num mb-1 counter" data-target="20">0</div>
+          <div class="text-[10px] text-white/25 uppercase tracking-widest mt-1">+ Élèves suivis</div>
+        </div>
+      </div>
+
+      <!-- Bio + Matières -->
+      <div class="grid md:grid-cols-2 gap-16">
+
+        <!-- Texte bio -->
+        <div>
+          <h2 class="text-2xl font-semibold mb-6">Qui suis-je ?</h2>
+          <p class="text-white/45 leading-relaxed mb-4">
+            Étudiant en CPGE Maths-Physique, major de ma promotion.
+            J'ai construit une méthode de travail centrée sur la compréhension profonde des
+            concepts — pas sur la mémorisation mécanique.
+          </p>
+          <p class="text-white/45 leading-relaxed">
+            Mon approche : identifier la source précise du blocage,
+            reconstruire le raisonnement depuis les fondations,
+            puis ancrer par la pratique ciblée.
+          </p>
+        </div>
+
+        <!-- Matières + méta -->
+        <div>
+          <h2 class="text-2xl font-semibold mb-6">Matières</h2>
+          <div class="flex flex-wrap gap-2 mb-10">
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Analyse</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Algèbre</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Géométrie</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Probabilités</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Mécanique</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Thermodynamique</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Électricité</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Optique</span>
+            <span class="tag border border-white/10 text-white/40 text-[11px] px-4 py-2 tracking-wide">Terminale</span>
+          </div>
+
+          <div class="border-t border-white/5 pt-8 space-y-3">
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="text-white/30">Progression moyenne</span>
+              <span class="text-accent font-medium">+ 4 pts / mois</span>
+            </div>
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="text-white/30">Format</span>
+              <span class="text-white/70">Présentiel · Visio</span>
+            </div>
+            <div class="flex items-center justify-between text-[13px]">
+              <span class="text-white/30">Durée type</span>
+              <span class="text-white/70">1h30 – 2h</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         RÉSERVATION CALENDLY
+    ══════════════════════════════════════ -->
+    <section class="py-24 border-t border-white/5 reveal" id="rdv">
+
+      <p class="mb-14 text-[11px] tracking-[.28em] uppercase text-white/25">03 — Réservation</p>
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-8 mb-16">
+        <h2 class="text-4xl md:text-5xl font-bold leading-tight tracking-tight">
+          Réservez<br>
+          votre <span class="text-accent">premier cours.</span>
+        </h2>
+        <p class="text-white/35 text-[13px] leading-relaxed max-w-xs">
+          Premier entretien de 30 min <strong class="text-white/55 font-medium">gratuit</strong>.
+          On fait connaissance, on définit tes objectifs, sans engagement.
+        </p>
+      </div>
+
+      <!-- Widget Calendly
+           ─── INSTRUCTION ──────────────────────────────────────────────────────────
+           Remplace "ton-identifiant" dans data-url par ton lien Calendly personnel.
+           Exemple : https://calendly.com/prenom-nom/30min
+           Les paramètres de couleur sont déjà configurés pour le thème dark.
+           ─────────────────────────────────────────────────────────────────────── -->
+      <div class="border border-white/5 overflow-hidden">
+        <div
+          class="calendly-inline-widget"
+          data-url="https://calendly.com/ton-identifiant?hide_gdpr_banner=1&background_color=0d0d0d&text_color=e5e5e5&primary_color=C8FF00"
+          style="min-width:320px;height:700px;">
+        </div>
+      </div>
+      <script type="text/javascript" src="https://assets.calendly.com/assets/external/widget.js" async></script>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         CONTACT
+    ══════════════════════════════════════ -->
+    <section class="py-24 border-t border-white/5 reveal" id="contact">
+
+      <p class="mb-14 text-[11px] tracking-[.28em] uppercase text-white/25">04 — Contact</p>
+
+      <div class="grid md:grid-cols-2 gap-16 items-start">
+
+        <div>
+          <h2 class="text-4xl font-bold tracking-tight mb-6 leading-tight">
+            Une question<br>
+            <span class="text-white/30">avant de sauter ?</span>
+          </h2>
+          <p class="text-white/40 leading-relaxed">
+            Réponds directement, sans formulaire kafkaïen.
+            Je réponds en moins de 24 h.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-3">
+
+          <!-- WhatsApp
+               ─── INSTRUCTION ──────────────────────────────────────────────
+               Remplace 33XXXXXXXXX par ton numéro (format international, sans +)
+               Exemple : 33612345678
+               ─────────────────────────────────────────────────────────── -->
+          <a href="https://wa.me/33XXXXXXXXX?text=Bonjour%2C%20je%20souhaite%20en%20savoir%20plus%20sur%20vos%20cours%20particuliers."
+             target="_blank" rel="noopener"
+             class="card btn border border-white/8 p-6 flex items-center gap-5 group">
+            <div class="w-11 h-11 rounded-full bg-[#25D366]/10 flex items-center justify-center flex-shrink-0 group-hover:bg-[#25D366]/20 transition-colors">
+              <!-- WhatsApp SVG -->
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="#25D366" aria-hidden="true">
+                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="clabel text-[13px] font-semibold text-white">WhatsApp</div>
+              <div class="text-[11px] text-white/30 mt-0.5">+33 X XX XX XX XX</div>
+            </div>
+            <svg class="arr text-white/15" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+
+          <!-- Email
+               ─── INSTRUCTION ──────────────────────────────────────────────
+               Remplace ton.email@gmail.com par ta vraie adresse email.
+               Le sujet et le corps du mail sont pré-remplis.
+               ─────────────────────────────────────────────────────────── -->
+          <a href="mailto:ton.email@gmail.com?subject=Demande%20de%20cours%20particuliers&body=Bonjour%2C%0A%0AJe%20souhaite%20en%20savoir%20plus%20sur%20vos%20cours%20particuliers.%0A%0ACordialement%2C"
+             class="card btn border border-white/8 p-6 flex items-center gap-5 group">
+            <div class="w-11 h-11 rounded-full bg-accent/8 flex items-center justify-center flex-shrink-0 group-hover:bg-accent/15 transition-colors">
+              <!-- Email SVG -->
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C8FF00" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </div>
+            <div class="flex-1">
+              <div class="clabel text-[13px] font-semibold text-white">Email</div>
+              <div class="text-[11px] text-white/30 mt-0.5">ton.email@gmail.com</div>
+            </div>
+            <svg class="arr text-white/15" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="border-t border-white/5 mt-8">
+    <div class="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+      <span class="text-[11px] text-white/15 tracking-widest uppercase">© 2025 PRÉNOM NOM</span>
+      <span class="text-[11px] text-white/15">Major CPGE · Cours particuliers · Maths & Physique</span>
+    </div>
+  </footer>
+
+  <!-- ══════════════════════════════════════
+       JAVASCRIPT
+  ══════════════════════════════════════ -->
+  <script>
+    // ── Curseur personnalisé ──
+    const cur     = document.getElementById('cur');
+    const curRing = document.getElementById('cur-ring');
+    let mx = 0, my = 0, rx = 0, ry = 0;
+
+    document.addEventListener('mousemove', e => {
+      mx = e.clientX; my = e.clientY;
+      cur.style.transform = `translate(${mx - 4}px,${my - 4}px)`;
+    });
+
+    (function loopRing() {
+      rx += (mx - rx) * .1;
+      ry += (my - ry) * .1;
+      curRing.style.transform = `translate(${rx - 16}px,${ry - 16}px)`;
+      requestAnimationFrame(loopRing);
+    })();
+
+    document.querySelectorAll('a,button').forEach(el => {
+      el.addEventListener('mouseenter', () => { curRing.style.opacity = '.4'; curRing.style.transform += ' scale(1.8)'; });
+      el.addEventListener('mouseleave', () => { curRing.style.opacity = '1'; });
+    });
+
+    // ── Scroll reveal ──
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('on'); });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+
+    // ── Compteur stats (se déclenche à l'entrée dans le viewport) ──
+    const countObs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el     = entry.target;
+        const target = +el.dataset.target;
+        const dur    = 1200;
+        const start  = performance.now();
+        (function tick(now) {
+          const p = Math.min((now - start) / dur, 1);
+          el.textContent = Math.round(p * target);
+          if (p < 1) requestAnimationFrame(tick);
+        })(start);
+        countObs.unobserve(el);
+      });
+    }, { threshold: .5 });
+    document.querySelectorAll('.counter').forEach(el => countObs.observe(el));
+  </script>
+
+</body>
+</html>
