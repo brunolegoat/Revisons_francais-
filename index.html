@@ -245,7 +245,7 @@
     </section>
 
     <!-- ══════════════════════════════════════
-         RÉSERVATION CALENDLY
+         RÉSERVATION
     ══════════════════════════════════════ -->
     <section class="py-24 border-t border-white/5 reveal" id="rdv">
 
@@ -262,12 +262,38 @@
         </p>
       </div>
 
-      <!-- Widget Calendly
-           ─── INSTRUCTION ──────────────────────────────────────────────────────────
-           Remplace "ton-identifiant" dans data-url par ton lien Calendly personnel.
-           Exemple : https://calendly.com/prenom-nom/30min
-           Les paramètres de couleur sont déjà configurés pour le thème dark.
-           ─────────────────────────────────────────────────────────────────────── -->
+      <!--
+      ════════════════════════════════════════════════════════════════════
+      CHOIX DU WIDGET DE RÉSERVATION — DEUX OPTIONS
+      ════════════════════════════════════════════════════════════════════
+
+      ── OPTION A · CALENDLY (actuelle) ──────────────────────────────────
+      Le client reçoit une invitation Google Agenda automatiquement
+      après sa réservation. Pour activer la sync côté toi :
+        1. Connecte ton Google Agenda dans Calendly → Settings → Integrations
+        2. Calendly lit ta dispo en temps réel et crée les events dans les
+           deux agendas (le tien + celui du client) sans aucun code supplémentaire.
+
+      Pour activer : remplace "ton-identifiant" par ton lien Calendly ci-dessous.
+
+      ── OPTION B · GOOGLE AGENDA NATIF (gratuit, zéro compte tiers) ─────
+      Google Calendar "Plages horaires" crée une page de réservation publique
+      et synchronise l'event dans les deux agendas nativement.
+      Pour activer :
+        1. Ouvre Google Agenda → bouton "+" → "Autres types d'agenda"
+           → "Plages horaires pour les rendez-vous"
+        2. Configure tes créneaux et copie l'URL de la page publique générée
+        3. Remplace le bloc Calendly ci-dessous par :
+
+           <iframe
+             src="COLLE_TON_URL_GOOGLE_ICI"
+             style="border:0; width:100%; height:700px;"
+             frameborder="0">
+           </iframe>
+      ════════════════════════════════════════════════════════════════════
+      -->
+
+      <!-- ── OPTION A ACTIVE : Calendly ── -->
       <div class="border border-white/5 overflow-hidden">
         <div
           class="calendly-inline-widget"
